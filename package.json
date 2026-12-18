@@ -1,6 +1,6 @@
 {
   "name": "@semidark/opencode-litellm-budget",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "LiteLLM key budget indicator for OpenCode",
   "license": "MIT",
   "author": "Semidark",
