@@ -1,8 +1,27 @@
 {
-  "name": "opencode-litellm-budget",
+  "name": "@semidark/opencode-litellm-budget",
   "version": "0.1.0",
   "description": "LiteLLM key budget indicator for OpenCode",
   "license": "MIT",
+  "author": "Semidark",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/semidark/opencode-litellm-budget.git"
+  },
+  "homepage": "https://github.com/semidark/opencode-litellm-budget#readme",
+  "bugs": {
+    "url": "https://github.com/semidark/opencode-litellm-budget/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "tui",
+    "litellm",
+    "budget"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "exports": {
     ".": "./index.ts",
@@ -20,15 +39,19 @@
   ],
   "scripts": {
     "build:tui": "bun run build.ts",
-    "test": "bun run build:tui && bun test"
+    "typecheck": "tsc --noEmit",
+    "test": "bun run build:tui && bun test",
+    "prepublishOnly": "bun run typecheck && bun run test"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.5",
-    "solid-js": "^1.9.0"
+    "@opencode/plugin": "2.4.1"
   },
   "devDependencies": {
     "@opentui/core": "^0.9.7",
-    "@opentui/solid": "^0.9.7"
+    "@opentui/solid": "^0.9.7",
+    "@types/bun": "^1.4.5",
+    "solid-js": "^1.9.0",
+    "typescript": "^5.9.0"
   },
   "peerDependencies": {
     "@opentui/core": ">=0.8.0",

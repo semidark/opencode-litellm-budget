@@ -12,7 +12,7 @@ Requires OpenCode V2. The original local implementation was tested for loading o
 {
   "$schema": "https://opencode.ai/config.json",
   "plugins": [{
-    "package": "github:semidark/opencode-litellm-budget",
+    "package": "@semidark/opencode-litellm-budget",
     "options": {
       "providerID": "my-litellm",
       "keyInfoURL": "https://gateway.example/key/info",
@@ -29,6 +29,8 @@ Values refresh approximately once a minute while a client is open. Requests are 
 
 ## Development
 
-Run `bun install` and `bun run test`. Build the TUI with `bun run build:tui` and commit `dist/tui.js` when its source changes. The build script deliberately avoids npm Git-preparation lifecycle names. Tests import the packed TUI outside the checkout. The Desktop entry is a standalone CommonJS file using host-provided modules; its RPC contract is duplicated and must stay in sync with `rpc.ts`. See [OpenCode plugin documentation](https://opencode.ai/docs/build/plugins). No npm release is implied by the GitHub repository.
+Run `bun install` and `bun run test`. Typecheck with `bun run typecheck`. Build the TUI with `bun run build:tui` and commit `dist/tui.js` when its source changes. The build script deliberately avoids npm Git-preparation lifecycle names. Tests import the packed TUI outside the checkout. The Desktop entry is a standalone CommonJS file using host-provided modules; its RPC contract is duplicated and must stay in sync with `rpc.ts`. The Desktop entry targets the legacy Electron Desktop host; migration to the new `gui/plugin.toml` contract is tracked in a GitHub issue. See [OpenCode plugin documentation](https://opencode.ai/docs/build/plugins).
+
+To publish, bump `version` in `package.json`, commit, then push a tag: `git tag v<version> && git push --tags`. The `publish` workflow runs the checks and publishes to npm through OIDC trusted publishing with provenance.
 
 MIT licensed; see [LICENSE](LICENSE).

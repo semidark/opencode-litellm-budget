@@ -63,7 +63,7 @@ export async function credentials(ctx: ProviderContext, options: BudgetOptions):
 
 export function createBudgetService(options: {
   load: () => Promise<{ url: string; key: string }>
-  fetch?: typeof fetch
+  fetch?: (url: string, init?: RequestInit) => Promise<Response>
   now?: () => number
 }) {
   const request = options.fetch ?? fetch
